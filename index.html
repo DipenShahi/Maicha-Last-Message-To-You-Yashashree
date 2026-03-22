@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maicha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body {
+  margin:0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at center, #0a0a0a, #000);
+  color: #f5f5f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  overflow-x:hidden;
+  padding:20px;
+}
+.container {
+  text-align:center;
+  max-width:720px;
+  width:100%;
+  padding:20px;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size:clamp(2rem,5vw,3rem);
+}
+p {
+  opacity:0.85;
+  line-height:1.7;
+  font-size:clamp(0.9rem,2.5vw,1rem);
+}
+button {
+  margin-top:20px;
+  padding:12px 24px;
+  background: linear-gradient(135deg, #fff, #ddd);
+  color:black;
+  border:none;
+  cursor:pointer;
+  border-radius:30px;
+  font-weight:600;
+  transition:0.3s;
+}
+button:hover {
+  transform:scale(1.05);
+}
+.letter {
+  display:none;
+  margin-top:20px;
+  animation: fadeIn 1.5s ease;
+}
+.photos {
+  margin-top:20px;
+  display:none;
+  animation: fadeIn 1.5s ease;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.photos img {
+  width:100px;
+  max-width:30%;
+  margin:8px;
+  border-radius:10px;
+  transition:0.3s;
+}
+.photos img:hover {
+  transform:scale(1.05);
+}
+.memory {
+  margin-top:10px;
+  font-style:italic;
+  opacity:0.7;
+  width:100%;
+}
+.music {
+  margin-top:25px;
+}
+.music img {
+  width:120px;
+  max-width:50%;
+  border-radius:10px;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px)}
+  to {opacity:1; transform:translateY(0)}
+}
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+@media (max-width:480px){
+  .photos img {width:80px}
+}
+</style>
+</head>
+<body>
+<canvas id="fire"></canvas>
+<div class="container">
+  <h1>Maicha</h1>
+  <p>I know I don’t deserve forgiveness… but I still needed to say this.</p>
+  <button onclick="showLetter()">Open Letter</button>
+  
+  <div class="letter" id="letter">
+    <p>
+      I’m sorry. Truly.
+      <br><br>
+      I know I hurt you, and I won’t try to justify anything.
+      You deserved better.
+      <br><br>
+      I cared about you deeply, and I’ll always respect what we had.
+      <br><br>
+      This is not me asking you to come back.
+      This is just me asking for forgiveness… if you ever can.
+      <br><br>
+      I won’t show my face again. I’ll respect your space.
+      <br><br>
+      Just… thank you for everything.
+      <br><br>
+      I’m leaving coding behind, and this will be my last code… and my last letter to you.
+      <br><br>
+      I’m sorry for everything.
+      I loved you, and a part of me always will.
+    </p>
+
+    <div class="photos" id="photos">
+      <img src="tshirt.jpg">
+      <img src="hoodie.jpg">
+      <img src="her.jpg">
+
+      <div class="memory">
+        I never wore them. Never threw them away. i do still remeber you aksing me if tyo dori ya whateever ko tyo plastic pailei niskya ki timle garda bigreko ho haha
+        I just kept them… the same way I kept those moments.
+        <br><br>
+        I will never forget those precious memories.
+        I love you <br>
+        with all my heart and soul.
+      </div>
+    </div>
+
+    <div class="music">
+      <img src="cover.jpg">
+      <p>Can't Help Falling in Love</p>
+      <audio autoplay loop>
+        <source src="song.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <p style="margin-top:20px; opacity:0.5;">This is my last message.</p>
+  </div>
+</div>
+
+<script>
+function showLetter() {
+  document.getElementById('letter').style.display = 'block';
+  setTimeout(()=>{
+    document.getElementById('photos').style.display = 'flex';
+  },1200);
+}
+
+const canvas = document.getElementById('fire');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for(let i=0;i<100;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: canvas.height + Math.random()*200,
+    size: Math.random()*3,
+    speed: Math.random()*2+0.5
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = 'rgba(255,140,0,0.7)';
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+    p.y -= p.speed;
+    if(p.y < 0){ p.y = canvas.height; }
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
